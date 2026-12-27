@@ -16,6 +16,8 @@ Every commit subject starts with a type: `<type>: <summary>` (lowercase type, im
 
 Add a scope only when it disambiguates (`fix(popup): keep the popup inside a scrolled viewport`). No `WIP:` or untyped subjects; a version bump goes as `chore: bump version to 1.7.1`.
 
+After committing a version bump, tag that commit `v<version>` and push it to `main` with the tag (`git tag v1.7.3`, then `git push origin main v1.7.3`). The `v*` tag triggers `.github/workflows/release.yml`, which creates the draft release from `.github/RELEASE_TEMPLATE.md`. Do not write that draft by hand first: the workflow replaces its notes.
+
 ## Commands
 
 - `npm run test:all` — run every suite; use this as the pre-finish check.
